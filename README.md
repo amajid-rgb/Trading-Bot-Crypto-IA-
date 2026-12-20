@@ -28,3 +28,19 @@ Tous les réglages sont dans `config.json`.
 - Aucun bot ne garantit un profit. Le résultat de `--demo` vient de données inventées et ne prouve rien.
 - Valide avec `--backtest`, puis plusieurs semaines de paper trading, avant toute réflexion sur de l'argent réel.
 - Les bibliothèques TradingView sont non officielles et peuvent cesser de fonctionner ; le bot a un repli.
+
+---
+
+## Application mobile et web (PWA)
+
+Le dossier `docs/` contient une application de signaux installable sur **Android, iPhone et web** (une seule base de code).
+Elle lit les prix publics de Binance, applique les mêmes règles que le bot, et affiche pour chaque signal l'entrée, le stop, la cible (2R), la confiance et le statut (actif, cible atteinte, stop touché).
+
+**Mettre en ligne (gratuit)** : GitHub, onglet *Settings > Pages > Build and deployment* : Source `Deploy from a branch`, Branch `main`, dossier `/docs`, puis Save.
+Le site sera à `https://TON-USER.github.io/Trading-Bot-Crypto-IA-/`.
+
+**Installer sur le téléphone**
+- Android (Chrome) : ouvre le lien, bouton *Installer* ou menu > *Installer l'application*.
+- iPhone (Safari) : ouvre le lien, *Partager* > *Sur l'écran d'accueil*.
+
+Pour tester en local : `cd docs && python -m http.server 8000`, puis ouvre http://localhost:8000.
