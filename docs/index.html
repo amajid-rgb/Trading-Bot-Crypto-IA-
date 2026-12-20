@@ -3,291 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trading IA Signals</title>
-<meta name="description" content="Signaux crypto (long, spot) avec stop, cible et statut. Simulation, pas un conseil financier.">
+<title>Trading IA Hub</title>
+<meta name="description" content="Marchés crypto, signaux, analyse IA, portefeuille d'entraînement et alertes. Simulation, pas un conseil financier.">
 <meta name="theme-color" content="#0b0f17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Signals IA">
+<meta name="apple-mobile-web-app-title" content="Trading IA">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{
-  --bg:#0b0f17; --card:#131a26; --card2:#18212f; --line:#243044; --text:#e8edf5; --mut:#8a97ad;
-  --up:#22c55e; --down:#ef4444; --acc:#f5b942; --blue:#4f8cff;
-}
-:root[data-theme="light"]{
-  --bg:#f3f5f9; --card:#ffffff; --card2:#eef1f6; --line:#dde3ec; --text:#0f1724; --mut:#5d6b82;
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    --bg:#f3f5f9; --card:#ffffff; --card2:#eef1f6; --line:#dde3ec; --text:#0f1724; --mut:#5d6b82;
-  }
-}
+:root{--bg:#0b0f17;--card:#131a26;--card2:#18212f;--line:#243044;--text:#e8edf5;--mut:#8a97ad;--up:#22c55e;--down:#ef4444;--acc:#f5b942;--blue:#4f8cff}
+:root[data-theme="light"]{--bg:#f3f5f9;--card:#fff;--card2:#eef1f6;--line:#dde3ec;--text:#0f1724;--mut:#5d6b82}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f5f9;--card:#fff;--card2:#eef1f6;--line:#dde3ec;--text:#0f1724;--mut:#5d6b82}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px)}
+body{padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 84px)}
 .wrap{max-width:760px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
 .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#f5b942,#ef7d1a);display:grid;place-items:center;color:#1b1203;font-weight:800}
-.hbtn{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
-.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
-.stat b{display:block;font-size:18px}
-.stat span{color:var(--mut);font-size:11px}
+button,select,input{font:inherit;color:var(--text)}
+.hbtn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.hbtn.pri{background:var(--acc);border-color:var(--acc);color:#1b1203;font-weight:700}
+.hbtn.dan{color:var(--down)}
+.hbtn:disabled{opacity:.5}
+h2{font-size:17px;margin:16px 0 8px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
 .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
-.chip{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:7px 14px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#1b1203;font-weight:600}
-.list{display:grid;gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.list{display:grid;gap:8px}
+.inp{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.frm .full{grid-column:1/-1}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+.mk{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer}
+.mk .nm{flex:1;min-width:0}
+.mk b{font-size:15px}
+.mk small{display:block;color:var(--mut);font-size:12px}
+.mk .pr{text-align:right;font-variant-numeric:tabular-nums}
+.star{background:none;border:0;font-size:20px;cursor:pointer;color:var(--mut);padding:4px}
+.star.on{color:var(--acc)}
+.pill{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill.up{background:rgba(34,197,94,.15);color:var(--up)}
+.pill.down{background:rgba(239,68,68,.15);color:var(--down)}
+.up{color:var(--up)}.down{color:var(--down)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:16px}.stat span{color:var(--mut);font-size:11px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pair{font-weight:700;font-size:17px}
-.pair small{color:var(--mut);font-weight:500;margin-left:6px}
+.pair{font-weight:700;font-size:17px}.pair small{color:var(--mut);font-weight:500;margin-left:6px}
 .badge{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
-.b-active{background:rgba(79,140,255,.15);color:var(--blue)}
-.b-tp{background:rgba(34,197,94,.15);color:var(--up)}
-.b-sl{background:rgba(239,68,68,.15);color:var(--down)}
+.b-active{background:rgba(79,140,255,.15);color:var(--blue)}.b-tp{background:rgba(34,197,94,.15);color:var(--up)}.b-sl{background:rgba(239,68,68,.15);color:var(--down)}
 .meta{color:var(--mut);font-size:12px;margin-top:2px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
 .cell{background:var(--card2);border-radius:10px;padding:8px 10px}
 .cell span{display:block;color:var(--mut);font-size:11px}
 .cell b{font-variant-numeric:tabular-nums;font-size:14px}
-.cell.s b{color:var(--down)} .cell.t b{color:var(--up)}
+.cell.s b{color:var(--down)}.cell.t b{color:var(--up)}
 .conf{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12px}
 .bar{flex:1;height:6px;border-radius:99px;background:var(--card2);overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--up))}
 .why{color:var(--mut);font-size:12px;margin-top:8px}
-.pnl{font-weight:700}
-.up{color:var(--up)} .down{color:var(--down)}
-.empty,.err{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut)}
+canvas{width:100%;height:240px;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.verdict{font-size:20px;font-weight:800;margin:2px 0}
+.ai{white-space:pre-wrap;font-size:14px;line-height:1.5}
+.empty,.err{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--mut)}
 .err{border-color:var(--down);color:var(--down)}
-.skel{height:150px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sh 1.2s infinite}
+.skel{height:64px;border-radius:14px;background:linear-gradient(90deg,var(--card),var(--card2),var(--card));background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:8px}
 @keyframes sh{to{background-position:-200% 0}}
-.disc{margin-top:18px;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-size:12px}
-.install{display:none;margin:0 0 12px;padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:13px}
-.install button{margin-left:8px}
+.disc{margin-top:16px;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-size:12px}
+.news a{color:var(--text);text-decoration:none;font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav a{flex:1;max-width:120px;text-align:center;text-decoration:none;color:var(--mut);font-size:11px;padding:4px 0}
+nav a i{display:block;font-style:normal;font-size:20px}
+nav a.on{color:var(--acc);font-weight:700}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--acc);color:#1b1203;padding:10px 16px;border-radius:12px;font-weight:600;display:none;z-index:9;max-width:90%}
+.install{display:none;margin:6px 0 10px;padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:13px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><div class="logo">AI</div>Trading IA Signals</div>
-    <div><button class="hbtn" id="theme" aria-label="Changer le thème">◐</button> <button class="hbtn" id="refresh" aria-label="Actualiser">⟳</button></div>
+    <div class="brand"><div class="logo">AI</div>Trading IA Hub</div>
+    <div><button class="hbtn" id="theme" aria-label="Changer le thème">◐</button></div>
   </header>
-  <p class="sub" id="updated">Chargement…</p>
-
   <div class="install" id="install"></div>
-
-  <div class="stats" aria-live="polite">
-    <div class="stat"><b id="s-total">–</b><span>Signaux</span></div>
-    <div class="stat"><b id="s-win">–</b><span>Taux de réussite</span></div>
-    <div class="stat"><b id="s-r">–</b><span>R cumulé</span></div>
-    <div class="stat"><b id="s-act">–</b><span>Actifs</span></div>
-  </div>
-
-  <div class="row" id="tf" role="group" aria-label="Période">
-    <button class="chip" data-tf="15m" aria-pressed="false">15 min</button>
-    <button class="chip" data-tf="1h" aria-pressed="true">1 h</button>
-    <button class="chip" data-tf="4h" aria-pressed="false">4 h</button>
-  </div>
-  <div class="row" id="flt" role="group" aria-label="Filtre">
-    <button class="chip" data-f="all" aria-pressed="true">Tous</button>
-    <button class="chip" data-f="active" aria-pressed="false">Actifs</button>
-    <button class="chip" data-f="tp" aria-pressed="false">Cible atteinte</button>
-    <button class="chip" data-f="sl" aria-pressed="false">Stop touché</button>
-  </div>
-
-  <div class="list" id="list"></div>
-
-  <div class="disc">
-    Signaux générés par des règles techniques (EMA, MACD, RSI, cassure) sur les données publiques de Binance, long uniquement.
-    Ce n'est pas un conseil financier. Aucun résultat n'est garanti, le passé ne prédit pas le futur. Ne risque jamais plus que ce que tu peux perdre.
-  </div>
+  <main id="view"></main>
+  <div class="disc">Simulation et information uniquement, pas un conseil financier. Aucun résultat n'est garanti, tu peux perdre de l'argent. Les ordres de ce portefeuille sont fictifs.</div>
 </div>
-
-<script>
-"use strict";
-const PAIRS = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","TONUSDT"];
-const MIN_SCORE = 3, ATR_MULT = 1.5, RR = 2.0, MAX_AGE_BARS = 160;
-const API = "https://api.binance.com/api/v3/klines";
-const $ = s => document.querySelector(s);
-const store = {
-  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-};
-let state = { tf: store.get("tf","1h"), f: "all", signals: [], updated: null, offline: false };
-
-/* ---------- indicateurs ---------- */
-function ema(a, n){ const k = 2/(n+1); const o = new Array(a.length); o[0] = a[0]; for(let i=1;i<a.length;i++) o[i] = a[i]*k + o[i-1]*(1-k); return o; }
-function rsi(c, n=14){
-  const o = new Array(c.length).fill(50); let u = 0, d = 0;
-  for(let i=1;i<c.length;i++){
-    const ch = c[i]-c[i-1], up = Math.max(ch,0), dn = Math.max(-ch,0);
-    u = i===1 ? up : u + (up-u)/n; d = i===1 ? dn : d + (dn-d)/n;
-    o[i] = d === 0 ? 100 : 100 - 100/(1+u/d);
-  } return o;
-}
-function atr(h, l, c, n=14){
-  const o = new Array(c.length).fill(0); let a = 0;
-  for(let i=0;i<c.length;i++){
-    const tr = i===0 ? h[i]-l[i] : Math.max(h[i]-l[i], Math.abs(h[i]-c[i-1]), Math.abs(l[i]-c[i-1]));
-    a = i===0 ? tr : a + (tr-a)/n; o[i] = a;
-  } return o;
-}
-function macdHist(c){
-  const e12 = ema(c,12), e26 = ema(c,26), m = e12.map((v,i)=>v-e26[i]), s = ema(m,9);
-  return m.map((v,i)=>v-s[i]);
-}
-/* même logique que risk.rule_score du bot Python */
-function scoreAt(i, X){
-  let s = 0; const why = [];
-  if (X.e20[i] > X.e50[i]) { s++; why.push("EMA20>EMA50"); } else { s--; why.push("EMA20<EMA50"); }
-  if (X.c[i] > X.e50[i]) { s++; why.push("prix>EMA50"); } else { s--; why.push("prix<EMA50"); }
-  if (X.mh[i] > 0 && X.mh[i] > X.mh[i-1]) { s++; why.push("MACD haussier"); } else if (X.mh[i] < 0) { s--; why.push("MACD baissier"); }
-  let hi = -Infinity; for(let j=i-20;j<i;j++) hi = Math.max(hi, X.h[j]);
-  if (X.c[i] > hi) { s++; why.push("cassure plus haut 20"); }
-  if (X.r[i] > 75) { s--; why.push("RSI surachat"); } else if (X.r[i] < 35) { s++; why.push("RSI survente"); }
-  return [s, why];
-}
-
-/* ---------- signaux ---------- */
-function buildSignals(pair, rows){
-  const c = rows.map(r=>r.c), h = rows.map(r=>r.h), l = rows.map(r=>r.l);
-  const X = { c, h, l, e20: ema(c,20), e50: ema(c,50), r: rsi(c), a: atr(h,l,c), mh: macdHist(c) };
-  const out = []; let busyUntil = -1, prevScore = 0;
-  for (let i = 60; i < rows.length; i++){
-    const [s, why] = scoreAt(i, X);
-    const fresh = s >= MIN_SCORE && prevScore < MIN_SCORE;
-    prevScore = s;
-    if (!fresh || i <= busyUntil) continue;
-    const entry = c[i], risk = ATR_MULT * X.a[i], stop = entry - risk, target = entry + RR * risk;
-    if (!(stop > 0)) continue;
-    let status = "active", exitIdx = rows.length - 1, exitPrice = c[c.length-1];
-    for (let j = i+1; j < rows.length; j++){
-      if (l[j] <= stop){ status = "sl"; exitIdx = j; exitPrice = stop; break; }  // prudence : stop prioritaire
-      if (h[j] >= target){ status = "tp"; exitIdx = j; exitPrice = target; break; }
-    }
-    busyUntil = status === "active" ? Infinity : exitIdx;
-    const R = (exitPrice - entry) / risk;
-    const conf = Math.max(35, Math.min(92, 40 + s*10 + (X.r[i] > 50 && X.r[i] < 70 ? 8 : 0)));
-    out.push({ pair, t: rows[i].t, entry, stop, target, status, R, rsi: X.r[i], score: s, conf, why, bars: rows.length-1-i, exitT: rows[exitIdx].t });
-  }
-  return out;
-}
-
-async function loadPair(pair, tf){
-  const r = await fetch(`${API}?symbol=${pair}&interval=${tf}&limit=500`);
-  if (!r.ok) throw new Error(pair + " " + r.status);
-  const j = await r.json();
-  return j.slice(0, -1).map(k => ({ t: k[0], h: +k[2], l: +k[3], c: +k[4] }));  // bougies clôturées seulement
-}
-
-async function refresh(){
-  $("#refresh").disabled = true;
-  $("#list").innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
-  const tf = state.tf;
-  const res = await Promise.allSettled(PAIRS.map(p => loadPair(p, tf)));
-  const sigs = []; let ok = 0;
-  res.forEach((r, i) => { if (r.status === "fulfilled" && r.value.length > 80){ ok++; sigs.push(...buildSignals(PAIRS[i], r.value)); } });
-  if (ok === 0){
-    const cached = store.get("cache_" + tf, null);
-    if (cached){ state.signals = cached.signals; state.updated = cached.updated; state.offline = true; }
-    else { state.signals = []; state.offline = true; state.updated = null; }
-  } else {
-    sigs.sort((a,b) => b.t - a.t);
-    state.signals = sigs.filter(s => s.bars <= MAX_AGE_BARS || s.status === "active");
-    state.updated = Date.now(); state.offline = false;
-    store.set("cache_" + tf, { signals: state.signals, updated: state.updated });
-  }
-  $("#refresh").disabled = false;
-  render();
-}
-
-/* ---------- affichage ---------- */
-const fmt = v => v >= 100 ? v.toFixed(2) : v >= 1 ? v.toFixed(3) : v.toFixed(5);
-const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-function ago(t){ const m = Math.max(1, Math.round((Date.now()-t)/60000)); return m < 60 ? m+" min" : m < 2880 ? Math.round(m/60)+" h" : Math.round(m/1440)+" j"; }
-
-function render(){
-  const all = state.signals, closed = all.filter(s => s.status !== "active");
-  const wins = closed.filter(s => s.status === "tp").length;
-  $("#s-total").textContent = all.length;
-  $("#s-act").textContent = all.length - closed.length;
-  $("#s-win").textContent = closed.length ? Math.round(wins/closed.length*100) + "%" : "–";
-  const R = closed.reduce((a,s) => a + s.R, 0);
-  $("#s-r").textContent = closed.length ? (R>=0?"+":"") + R.toFixed(1) + "R" : "–";
-  $("#updated").textContent = state.updated
-    ? (state.offline ? "Hors ligne, dernières données : " : "Mis à jour : ") + new Date(state.updated).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})
-    : "Aucune donnée";
-  const list = all.filter(s => state.f === "all" || s.status === state.f);
-  const box = $("#list");
-  if (!state.updated && !all.length){ box.innerHTML = '<div class="err">Impossible de charger les prix (réseau ou Binance bloqué). Réessaie avec ⟳.</div>'; return; }
-  if (!list.length){ box.innerHTML = '<div class="empty">Aucun signal pour ce filtre.</div>'; return; }
-  box.innerHTML = list.map(s => {
-    const lbl = s.status === "tp" ? "Cible atteinte" : s.status === "sl" ? "Stop touché" : "Actif";
-    const cls = s.status === "tp" ? "b-tp" : s.status === "sl" ? "b-sl" : "b-active";
-    const pnl = s.status === "active" ? "" : `<span class="pnl ${s.R>=0?"up":"down"}">${s.R>=0?"+":""}${s.R.toFixed(1)}R</span>`;
-    return `<article class="card">
-      <div class="top"><div class="pair">${esc(s.pair.replace("USDT",""))}<small>/USDT · LONG</small></div><span class="badge ${cls}">${lbl}</span></div>
-      <div class="meta">il y a ${ago(s.t)} · ${esc(state.tf)} ${pnl}</div>
-      <div class="grid">
-        <div class="cell"><span>Entrée</span><b>${fmt(s.entry)}</b></div>
-        <div class="cell s"><span>Stop</span><b>${fmt(s.stop)}</b></div>
-        <div class="cell t"><span>Cible (2R)</span><b>${fmt(s.target)}</b></div>
-      </div>
-      <div class="conf"><span>Confiance</span><div class="bar"><i style="width:${s.conf}%"></i></div><b>${Math.round(s.conf)}%</b></div>
-      <div class="why">RSI ${s.rsi.toFixed(0)} · score ${s.score} · ${esc(s.why.join(", "))}</div>
-    </article>`;
-  }).join("");
-}
-
-/* ---------- interactions ---------- */
-function bind(group, attr, key, after){
-  $(group).addEventListener("click", e => {
-    const b = e.target.closest("button"); if(!b) return;
-    document.querySelectorAll(group + " .chip").forEach(x => x.setAttribute("aria-pressed", x === b));
-    state[key] = b.dataset[attr]; after();
-  });
-}
-bind("#tf","tf","tf", () => { store.set("tf", state.tf); refresh(); });
-bind("#flt","f","f", render);
-document.querySelectorAll("#tf .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.tf === state.tf));
-$("#refresh").onclick = refresh;
-$("#theme").onclick = () => {
-  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-  const next = cur === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next; store.set("theme", next);
-};
-const th = store.get("theme", null); if (th) document.documentElement.dataset.theme = th;
-
-/* ---------- installation (Android / iOS) ---------- */
-let deferred = null;
-const box = $("#install");
-const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-if (!standalone && !store.get("hideInstall", false)){
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)){
-    box.style.display = "block";
-    box.innerHTML = 'Pour installer sur iPhone : touche <b>Partager</b> puis <b>Sur l’écran d’accueil</b>. <button class="hbtn" id="x">OK</button>';
-    $("#x").onclick = () => { box.style.display = "none"; store.set("hideInstall", true); };
-  }
-}
-addEventListener("beforeinstallprompt", e => {
-  e.preventDefault(); deferred = e;
-  if (standalone || store.get("hideInstall", false)) return;
-  box.style.display = "block";
-  box.innerHTML = 'Installer l’application sur ton téléphone. <button class="hbtn" id="go">Installer</button><button class="hbtn" id="x">Plus tard</button>';
-  $("#go").onclick = async () => { deferred.prompt(); await deferred.userChoice; box.style.display = "none"; };
-  $("#x").onclick = () => { box.style.display = "none"; store.set("hideInstall", true); };
-});
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
-
-refresh();
-setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 5 * 60 * 1000);
-</script>
+<div id="toast" role="status"></div>
+<nav>
+  <a href="#/markets" data-t="markets"><i>▦</i>Marchés</a>
+  <a href="#/signals" data-t="signals"><i>⚡</i>Signaux</a>
+  <a href="#/analysis" data-t="analysis"><i>✦</i>Analyse IA</a>
+  <a href="#/portfolio" data-t="portfolio"><i>💼</i>Portefeuille</a>
+  <a href="#/more" data-t="more"><i>☰</i>Plus</a>
+</nav>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
-  "name": "Trading IA Signals",
-  "short_name": "Signals IA",
-  "description": "Signaux crypto long avec stop, cible et statut. Simulation uniquement.",
+  "name": "Trading IA Hub",
+  "short_name": "Trading IA",
+  "description": "Marchés, signaux, analyse IA, portefeuille d entraînement et alertes. Simulation uniquement.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
