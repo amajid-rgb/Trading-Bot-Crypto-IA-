@@ -1,0 +1,6 @@
+pandas
+numpy
+requests
+anthropic
+tradingview-ta
+tradingview-screener

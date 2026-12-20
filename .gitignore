@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+state.json
+trades.csv
+demo_*.json
+demo_*.csv
+backtest_*.json
+backtest_*.csv

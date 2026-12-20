@@ -1,0 +1,34 @@
+{
+  "symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "auto_select": true,
+  "universe_size": 40,
+  "pick_count": 5,
+  "min_quote_volume": 20000000,
+  "reselect_every_loops": 12,
+
+  "interval": "15m",
+  "loop_seconds": 300,
+
+  "starting_cash": 10000,
+  "fee_pct": 0.1,
+  "max_loss_per_trade_pct": 1.0,
+  "max_daily_loss_pct": 3.0,
+  "max_position_pct": 25,
+  "max_open_positions": 3,
+  "atr_stop_mult": 1.5,
+  "reward_risk": 2.0,
+  "min_order_usd": 10,
+
+  "min_score": 3,
+  "exit_score": -2,
+
+  "use_tradingview": true,
+  "use_claude": true,
+  "claude_model": "claude-sonnet-5-5",
+  "min_ai_confidence": 60,
+
+  "news_feeds": [
+    "https://www.coindesk.com/arc/outputfeed/rss/",
+    "https://cointelegraph.com/rss"
+  ]
+}
